@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Video Poker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #101a3a; --accent: #ffcf3f; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Video Poker game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Choose your bet and press Deal. Tap the cards you want to keep; they are marked as held. Press Draw to replace the other cards. If your final hand is on the pay table, you win the amount shown in the column of your bet.", "controls": [{"input": "Tap a card / 1 – 5", "action": "Hold or release a card"}, {"input": "Enter / Space", "action": "Deal or draw"}, {"input": "B", "action": "Change the bet"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Always keep a pair of Jacks or better.", "Four cards to a flush are worth keeping, but a pair of Jacks or better is stronger.", "Do not keep a kicker next to a pair: draw three new cards instead.", "Bet five credits for the full Royal Flush jackpot."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="cards.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

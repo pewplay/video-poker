@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Video Poker",
+  "description": "Hold, draw and make the best five-card poker hand in Jacks or Better and Bonus Poker. Free Video Poker in your browser with play credits.",
+  "about": "Video Poker is a quick game of skill based on five-card draw poker. You are dealt five cards, choose which ones to keep, and replace the others once. Your final hand is paid according to the pay table at the top of the screen.\n\nTwo versions are included. Jacks or Better is the classic: a pair of Jacks or higher gives your bet back, and the pay table rises through two pair, three of a kind, straights, flushes and full houses up to the Royal Flush. Bonus Poker pays a little less for flushes and full houses but much more for four of a kind, especially four Aces.\n\nBet from one to five credits per hand; betting five makes the Royal Flush worth a special jackpot. Credits are only for fun and have no real value, and you can reset them at any time. Learning which cards to hold is the real game: try to keep your balance growing.",
+  "howToPlay": "Choose your bet and press Deal. Tap the cards you want to keep; they are marked as held. Press Draw to replace the other cards. If your final hand is on the pay table, you win the amount shown in the column of your bet.",
+  "controls": [
+    {
+      "input": "Tap a card / 1 – 5",
+      "action": "Hold or release a card"
+    },
+    {
+      "input": "Enter / Space",
+      "action": "Deal or draw"
+    },
+    {
+      "input": "B",
+      "action": "Change the bet"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Always keep a pair of Jacks or better.",
+    "Four cards to a flush are worth keeping, but a pair of Jacks or better is stronger.",
+    "Do not keep a kicker next to a pair: draw three new cards instead.",
+    "Bet five credits for the full Royal Flush jackpot."
+  ],
+  "faq": [
+    {
+      "question": "Is Video Poker free to play?",
+      "answer": "Yes. Video Poker is free and runs in your browser. Credits are play money with no real value."
+    },
+    {
+      "question": "What is the difference between the two versions?",
+      "answer": "Jacks or Better pays 9 for a full house and 6 for a flush. Bonus Poker pays 8 and 5 instead, but gives 80 for four Aces and 40 for four Twos, Threes or Fours."
+    },
+    {
+      "question": "What happens if I run out of credits?",
+      "answer": "You get a fresh stack of 200 credits and can keep playing."
+    }
+  ],
+  "category": "Card",
+  "tags": [
+    "video poker",
+    "jacks or better",
+    "poker",
+    "cards",
+    "draw poker"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
