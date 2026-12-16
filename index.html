@@ -34,14 +34,21 @@
     <canvas id="game" role="img" aria-label="Video Poker machine: a pay table at the top and five cards below. Tap cards to hold them, then draw replacements to make the best poker hand."></canvas>
     <p id="sr-status" class="sr-only" aria-live="polite"></p>
 
-    <div id="hud" class="hidden">
-      <span id="hud-credits" class="chip">200 credits</span>
-      <span id="hud-bet" class="chip">Bet 5</span>
-      <span id="hud-variant" class="chip">Jacks or Better</span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Jacks or Better</div>
+      <div class="mode-sub" id="hud-mode-sub">Best 200</div>
     </div>
 
-    <div id="corner" class="hidden">
-      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-main"><span class="sb-label">Credits</span><span class="sb-rule" id="sb-rule">Bet 5 · Royal 4,000</span></div>
+      <div class="sb-score" id="sb-score">200</div>
+    </div>
+
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
       <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
@@ -64,7 +71,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-videopoker"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Video Poker</h1>
-            <p class="pp-start-lead">Hold the cards you want, draw new ones and make the best five-card poker hand. Credits are just for fun — no real money. Bet five for the 4,000-credit Royal Flush.</p>
+            <p class="pp-start-lead">Tap the cards you want to hold, draw new ones and make the best five-card poker hand. Credits are just for fun — no real money. Bet five for the 4,000-credit Royal Flush. The red button top-right is fullscreen.</p>
           </div>
         </header>
 
@@ -74,13 +81,13 @@
           <article class="pp-mode">
             <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#16245a"/><g font-family="system-ui,sans-serif" font-weight="800"><rect x="18" y="26" width="24" height="34" rx="3" fill="#fffdf8"/><text x="24" y="42" font-size="13" fill="#1c1f2b">J</text><rect x="46" y="26" width="24" height="34" rx="3" fill="#fffdf8"/><text x="52" y="42" font-size="13" fill="#d2273f">J</text><rect x="74" y="26" width="24" height="34" rx="3" fill="#2a3f8f" stroke="#fffdf8"/><rect x="102" y="26" width="24" height="34" rx="3" fill="#2a3f8f" stroke="#fffdf8"/></g><rect x="16" y="64" width="28" height="11" rx="5" fill="#ffcf3f"/><rect x="44" y="64" width="28" height="11" rx="5" fill="#ffcf3f"/><text x="30" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#2a1a00">HELD</text><text x="58" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#2a1a00">HELD</text></svg>
             <h2 class="pp-mode-title">Jacks or Better</h2>
-            <p class="pp-mode-text">The classic 9/6 pay table: a full house pays 9, a flush pays 6, and a pair of Jacks or better returns your bet.</p>
+            <p class="pp-mode-text">The classic 9/6 pay table: a full house pays 9, a flush pays 6, and a pair of Jacks or better returns your bet. Your credits sit big at the top centre.</p>
             <button id="btn-variant-0" class="pp-btn primary" type="button">Play Jacks or Better</button>
           </article>
           <article class="pp-mode">
             <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1b2a6b"/><g font-family="system-ui,sans-serif" font-weight="800"><rect x="14" y="24" width="24" height="34" rx="3" fill="#fffdf8"/><text x="20" y="40" font-size="13" fill="#1c1f2b">A</text><rect x="42" y="24" width="24" height="34" rx="3" fill="#fffdf8"/><text x="48" y="40" font-size="13" fill="#d2273f">A</text><rect x="70" y="24" width="24" height="34" rx="3" fill="#fffdf8"/><text x="76" y="40" font-size="13" fill="#d2273f">A</text><rect x="98" y="24" width="24" height="34" rx="3" fill="#fffdf8" stroke="#ffcf3f" stroke-width="2"/><text x="104" y="40" font-size="13" fill="#1c1f2b">A</text></g><circle cx="138" cy="62" r="13" fill="#ffcf3f" stroke="#fff3c4" stroke-width="3" stroke-dasharray="4 3"/><text x="138" y="67" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="900" fill="#2a1a00">80</text></svg>
             <h2 class="pp-mode-title">Bonus Poker</h2>
-            <p class="pp-mode-text">Flushes and full houses pay a little less (5 and 8), but four of a kind pays much more — four Aces pay 80 per coin.</p>
+            <p class="pp-mode-text">Flushes and full houses pay a little less (5 and 8), but four of a kind pays much more — four Aces pay 80 per coin. Tap cards to hold them; no extra touch buttons.</p>
             <button id="btn-variant-1" class="pp-btn primary" type="button">Play Bonus Poker</button>
           </article>
         </div>

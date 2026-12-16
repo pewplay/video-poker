@@ -12,6 +12,9 @@
 //  con valore atteso ESATTO di tutte le 32 scelte (enumerazione
 //  delle carte restanti, Royal 800/coin a puntata 5), statistiche
 //  mani giocate/vinte, tastiera completa, pausa vera.
+//  Zero-bar HUD: variant+best top-left, big credits top-centre
+//  (bet/Royal rule), red fullscreen + pause/sound top-right, also
+//  in menu, floating action buttons. Tap cards to hold directly.
 //  Fix: Bet one/Bet max durante la mano erano disegnati disattivi
 //  ma rispondevano al tocco (Bet max cambiava la puntata a mano
 //  gia' pagata); auto-hold originale teneva solo le combinazioni
@@ -23,8 +26,9 @@
   var C = window.Cards;
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $('game'), ctx = canvas.getContext('2d');
-  var startEl = $('start'), overlayEl = $('overlay'), hudEl = $('hud'),
-      cornerEl = $('corner'), barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status');
+  var startEl = $('start'), overlayEl = $('overlay'), hudModeEl = $('hud-mode'),
+      scoreEl = $('scoreboard'), btnPause = $('btn-pause'),
+      barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var VARIANTS = [
@@ -333,8 +337,9 @@
     state = 'playing';
     startEl.classList.add('hidden');
     overlayEl.classList.add('hidden');
-    hudEl.classList.remove('hidden');
-    cornerEl.classList.remove('hidden');
+    hudModeEl.classList.remove('hidden');
+    scoreEl.classList.remove('hidden');
+    btnPause.classList.remove('hidden');
     barEl.classList.remove('hidden');
     updateHud();
   }
@@ -342,8 +347,9 @@
     evToken++;
     state = 'menu';
     overlayEl.classList.add('hidden');
-    hudEl.classList.add('hidden');
-    cornerEl.classList.add('hidden');
+    hudModeEl.classList.add('hidden');
+    scoreEl.classList.add('hidden');
+    btnPause.classList.add('hidden');
     barEl.classList.add('hidden');
     msgEl.classList.add('hidden');
     startEl.classList.remove('hidden');
@@ -458,6 +464,7 @@
   }
   function broke() {
     state = 'over';
+    btnPause.classList.add('hidden');
     $('ov-title').textContent = 'Out of credits';
     $('ov-name').textContent = 'Fresh stack?';
     $('ov-text').textContent = 'Credits are just for fun and have no real value. ' +
@@ -514,9 +521,10 @@
 
   // ── HUD / schermata iniziale ──
   function updateHud() {
-    $('hud-credits').textContent = credits + ' credits';
-    $('hud-bet').textContent = 'Bet ' + bet;
-    $('hud-variant').textContent = VARIANTS[variant].label;
+    $('sb-score').textContent = credits;
+    $('sb-rule').textContent = bet === 5 ? 'Bet 5 · Royal 4,000' : 'Bet ' + bet + ' · Bet 5 for Royal 4,000';
+    $('hud-mode-name').textContent = VARIANTS[variant].label;
+    $('hud-mode-sub').textContent = 'Best ' + Math.max(best, credits) + ' · ' + played + (played === 1 ? ' hand' : ' hands');
     $('btn-deal').textContent = phase === 'deal' ? 'Draw' : 'Deal';
     $('btn-bet-one').disabled = phase === 'deal';
     $('btn-bet-max').disabled = phase === 'deal';
@@ -570,30 +578,35 @@
     }
     if (state !== 'paused') return;
     state = 'playing';
+    btnPause.classList.remove('hidden');
     overlayEl.classList.add('hidden');
   }
 
-  // ── geometria (originale, con barra azioni DOM in basso) ──
+  // ── geometria: spazio in alto per modo/crediti/pulsanti, mai
+  //    sovrapposti a tabella o carte; orizzontale tabella a sinistra ──
   function layout() {
-    var top = 56, bottom = H - 148; // barra + messaggio
-    if (W / H > 1.6 && H < 560) {
-      var ptW = Math.min(W * 0.4, 400), rx = 12 + ptW + 16, rw = W - rx - 12;
-      var cw = Math.min(rw / 5.4, (bottom - top - 96) / 1.4, 140), ch = cw * 1.4, gap = cw * 0.1;
-      var cy = top + (bottom - top) / 2 - 14;
-      geo = { side: true, ptX: 12, ptY: top, ptW: ptW, ptH: bottom - top, cw: cw, ch: ch, gap: gap,
+    var portrait = W <= 640, shortLand = H <= 520 && W > 640;
+    if (shortLand) {
+      var top = 86, bottom = H - 80;
+      var ptW = Math.min(320, W * 0.38), rx = 22 + ptW + 18, rw = W - rx - 22;
+      var cw = Math.min(rw / 5.4, (bottom - top - 64) / 1.4, 118), ch = cw * 1.4, gap = cw * 0.1;
+      var cy = top + (bottom - top) / 2 - 8;
+      geo = { side: true, ptX: 22, ptY: top, ptW: ptW, ptH: bottom - top, cw: cw, ch: ch, gap: gap,
               cy: cy, x0: rx + rw / 2 - (5 * cw + 4 * gap) / 2, y0: cy - ch / 2, bx: rx + rw / 2 };
       return;
     }
-    var ptH = clamp(H * 0.3, 148, 240);
-    var cw2 = Math.min((W - 30) / 5.4, (bottom - top - ptH - 96) / 1.4, 150);
+    var top2 = portrait ? 178 : 118, bottom2 = H - (portrait ? 152 : 144);
+    var avail = bottom2 - top2;
+    var ptH = portrait ? Math.min(302, avail * 0.58) : Math.min(clamp(H * 0.3, 160, 238), avail * 0.48);
+    var cw2 = Math.min((W - 44) / 5.4, (avail - ptH - 88) / 1.4, 148);
     cw2 = Math.max(cw2, 40);
     var ch2 = cw2 * 1.4, gap2 = cw2 * 0.1;
-    var block = ptH + 40 + ch2 + 34;
-    var t0 = Math.max(top, top + (bottom - top - block) / 2);
-    var pw = Math.min(W - 24, 760);
+    var block = ptH + 42 + ch2 + 38;
+    var t0 = top2 + Math.max(0, (avail - block) / 2);
+    var pw = Math.min(W - 44, 780);
     geo = { side: false, ptX: W / 2 - pw / 2, ptY: t0, ptW: pw, ptH: ptH, cw: cw2, ch: ch2, gap: gap2,
-            cy: t0 + ptH + 40 + ch2 / 2, x0: W / 2 - (5 * cw2 + 4 * gap2) / 2,
-            y0: t0 + ptH + 40, bx: W / 2 };
+            cy: t0 + ptH + 42 + ch2 / 2, x0: W / 2 - (5 * cw2 + 4 * gap2) / 2,
+            y0: t0 + ptH + 42, bx: W / 2 };
   }
 
   // ── disegno ──
@@ -621,6 +634,17 @@
                        life: 1.2 + Math.random() * 0.6, col: cols[i % 4], r: 2 + Math.random() * 3 });
     }
   }
+  function chipStack(x, y, color, n) {
+    for (var i = 0; i < n; i++) {
+      var cy = y - i * 7;
+      ctx.beginPath(); ctx.ellipse(x, cy, 30, 10, 0, 0, 7);
+      ctx.fillStyle = color; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,253,248,.85)'; ctx.lineWidth = 2;
+      ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.ellipse(x, cy, 17, 5.5, 0, 0, 7);
+      ctx.strokeStyle = 'rgba(255,253,248,.55)'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+  }
   function draw() {
     layout();
     var light = document.documentElement.getAttribute('data-theme') === 'light';
@@ -643,6 +667,19 @@
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
+    // cornice del tavolo: legno scuro + filo oro, dentro i bordi
+    rr(9, 9, W - 18, H - 18, 18);
+    ctx.strokeStyle = light ? 'rgba(122,84,40,.55)' : 'rgba(90,58,28,.9)';
+    ctx.lineWidth = 7; ctx.stroke();
+    rr(15, 15, W - 30, H - 30, 14);
+    ctx.strokeStyle = light ? 'rgba(201,143,0,.5)' : 'rgba(255,207,63,.45)';
+    ctx.lineWidth = 1.6; ctx.stroke();
+    if (W >= 900 && H > 560) { // pile di fiches negli angoli liberi
+      chipStack(64, H - 58, '#b3263a', 4);
+      chipStack(118, H - 50, '#2a4a9e', 3);
+      chipStack(W - 64, H - 58, '#c98f00', 5);
+      chipStack(W - 118, H - 50, '#2f7a4a', 3);
+    }
 
     paytable(light);
 
@@ -664,14 +701,16 @@
       if (phase === 'deal' && held[i] && hand.length) {
         var bw = Math.min(cw * 0.82, 82);
         ctx.fillStyle = '#ffcf3f';
-        rr(x + cw / 2 - bw / 2, y0 - 31, bw, 24, 8); ctx.fill();
+        rr(x + cw / 2 - bw / 2, y0 - 31, bw, 24, 5); ctx.fill();
         text('HELD', x + cw / 2, y0 - 18.5, 13, '#2a1a00', 'center', 900);
       }
     }
     // risultato sotto le carte
     var row = result && rowFor(result);
     var ink = light ? '#1b2a6b' : 'rgba(255,255,255,.75)';
-    if (hand.length) {
+    var msgOverResult = H <= 520 && W > 640 && !msgEl.classList.contains('hidden');
+    if (msgOverResult) { /* il messaggio occupa la riga del risultato */ }
+    else if (hand.length) {
       var msg = phase === 'deal'
         ? (row ? row.name : 'Choose cards to hold')
         : row ? row.name + '  +' + lastWin : 'No win';
@@ -699,13 +738,23 @@
     ctx.restore();
     rr(px + 1, py + 1, pw - 2, ptH - 2, 13);
     ctx.strokeStyle = 'rgba(255,207,63,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
-    var pad = 10, rh = (ptH - pad * 2) / rows.length;
+    var pad = 10, headH = Math.min(24, ptH * 0.11);
+    var rh = (ptH - pad * 2 - headH) / rows.length;
     var nameW = pw * (pw < 520 ? 0.42 : 0.36), colW = (pw - nameW - pad * 2) / 5;
     ctx.fillStyle = 'rgba(255,207,63,.16)';
     ctx.fillRect(px + pad + nameW + (bet - 1) * colW, py + pad - 2, colW, ptH - pad * 2 + 4);
     var fs = Math.min(clamp(rh * 0.62, 8, 15), colW * 0.3, nameW / 9.5);
+    // intestazione: colonne = puntata 1..5, quella attiva in oro
+    var hy = py + pad + headH / 2;
+    text('PAY TABLE', px + pad + 4, hy, Math.min(fs, 12), 'rgba(255,233,168,.75)', 'left', 900);
+    for (var hb = 1; hb <= 5; hb++) {
+      text(String(hb), px + pad + nameW + (hb - 0.5) * colW, hy, Math.min(fs, 12),
+           hb === bet ? '#ffcf3f' : 'rgba(255,233,168,.6)', 'center', 900);
+    }
+    ctx.fillStyle = 'rgba(255,207,63,.45)';
+    ctx.fillRect(px + pad, py + pad + headH - 1, pw - pad * 2, 1.4);
     rows.forEach(function (r, i) {
-      var y = py + pad + i * rh + rh / 2;
+      var y = py + pad + headH + i * rh + rh / 2;
       var hit = r.k === result && hand.length;
       if (hit) {
         ctx.fillStyle = phase === 'deal' ? 'rgba(255,255,255,.12)'
@@ -739,6 +788,7 @@
       muted = !muted; store.set('muted', muted); paintSound(); return;
     }
     if (state === 'paused' || state === 'over') {
+      if (e.code === 'Escape' && fsElement()) return; // Esc esce dal fullscreen, niente ripresa
       if (e.code === 'Escape' || e.code === 'KeyP' || e.code === 'Enter') { e.preventDefault(); resume(); }
       return;
     }
@@ -750,14 +800,21 @@
     }
     else if (e.code === 'KeyB') betOne();
     else if (e.code === 'KeyH') hint();
-    else if (e.code === 'Escape' || e.code === 'KeyP') pause();
+    else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return;
+      pause();
+    }
   });
-  $('btn-deal').addEventListener('click', deal);
-  $('btn-bet-one').addEventListener('click', betOne);
-  $('btn-bet-max').addEventListener('click', betMax);
-  $('btn-hint').addEventListener('click', hint);
-  $('btn-pause').addEventListener('click', pause);
+  $('btn-deal').addEventListener('click', function () { this.blur(); deal(); });
+  $('btn-bet-one').addEventListener('click', function () { this.blur(); betOne(); });
+  $('btn-bet-max').addEventListener('click', function () { this.blur(); betMax(); });
+  $('btn-hint').addEventListener('click', function () { this.blur(); hint(); });
+  btnPause.addEventListener('click', function () {
+    btnPause.blur();
+    if (state === 'playing') pause(); else if (state === 'paused') resume();
+  });
   $('btn-sound').addEventListener('click', function () {
+    this.blur();
     muted = !muted; store.set('muted', muted); paintSound();
   });
   $('btn-variant-0').addEventListener('click', function () { newSession(0); });
@@ -782,6 +839,34 @@
   });
   window.addEventListener('blur', function () {
     if (state === 'playing') pause();
+  });
+
+
+  // ── fullscreen: pulsante rosso dentro il gioco, anche in menu ──
+  // Safari iPhone non ha il fullscreen degli elementi: pulsante nascosto.
+  // Se la richiesta viene rifiutata (iframe senza allowfullscreen) si nasconde.
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    tone(520, 0.05, 'triangle', 0.05); btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
 
   // ── ciclo ──

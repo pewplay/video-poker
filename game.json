@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Video Poker",
-  "description": "Hold, draw and make the best five-card poker hand in Jacks or Better and Bonus Poker, with an exact best-hold hint. Free in your browser with play credits.",
-  "about": "Video Poker is a quick game of skill based on five-card draw poker. You are dealt five cards, choose which ones to keep, and replace the others once. Your final hand is paid according to the pay table at the top of the screen.\n\nTwo versions are included. Jacks or Better is the classic: a pair of Jacks or higher gives your bet back, and the pay table rises through two pair, three of a kind, straights, flushes and full houses up to the Royal Flush. Bonus Poker pays a little less for flushes and full houses but much more for four of a kind, especially four Aces.\n\nBet from one to five credits per hand; betting five makes the Royal Flush worth a special 4,000-credit jackpot. Credits are only for fun and have no real value, and you can reset them at any time. Learning which cards to hold is the real game: the Hint button works out the exact average value of all 32 possible holds for your hand and shows you the best one, and auto-hold can pick it for you on every deal. Your hand is saved as you play, so Continue restores it exactly if you leave mid-hand.",
-  "howToPlay": "Choose your bet and press Deal. Tap the cards you want to keep; they are marked as held. Press Draw to replace the other cards. If your final hand is on the pay table, you win the amount shown in the column of your bet. Press Hint to see the exact best hold for your hand.",
+  "description": "Tap cards to hold, draw and make the best five-card poker hand in Jacks or Better and Bonus Poker, with an exact best-hold hint. Free in your browser with play credits.",
+  "about": "Video Poker is a quick game of skill based on five-card draw poker, on a navy felt table with a gold-trimmed pay table. You are dealt five cards, tap the ones you want to keep, and replace the others once. Your final hand is paid according to the pay table: its columns are bets 1 to 5, and your column is lit in gold. Your credits sit big at the top centre, with the bet and the Royal Flush prize written underneath.\n\nTwo versions are included. Jacks or Better is the classic: a pair of Jacks or higher gives your bet back, and the pay table rises through two pair, three of a kind, straights, flushes and full houses up to the Royal Flush. Bonus Poker pays a little less for flushes and full houses but much more for four of a kind, especially four Aces.\n\nBet from one to five credits per hand with the floating Bet one and Bet max buttons; betting five makes the Royal Flush worth a special 4,000-credit jackpot. Credits are only for fun and have no real value, and you can reset them at any time. Learning which cards to hold is the real game: the Hint button works out the exact average value of all 32 possible holds for your hand and shows you the best one, and auto-hold can pick it for you on every deal. Your hand is saved as you play, so Continue restores it exactly if you leave mid-hand. The red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
+  "howToPlay": "Choose your bet and press Deal. Tap the cards you want to keep; they are marked HELD. Press Draw to replace the other cards. If your final hand is on the pay table, you win the amount shown in the lit column of your bet. Press Hint to see the exact best hold for your hand.",
   "controls": [
     {
       "input": "Tap a card / 1 – 5",
@@ -22,8 +22,12 @@
       "action": "Hint: the exact best hold"
     },
     {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (in fullscreen, Esc leaves fullscreen)"
     },
     {
       "input": "M",
@@ -34,8 +38,9 @@
     "Always keep a pair of Jacks or better.",
     "Four cards to a flush are worth keeping, but a pair of Jacks or better is stronger.",
     "Do not keep a kicker next to a pair: draw three new cards instead.",
-    "Bet five credits for the full Royal Flush jackpot.",
-    "Use the Hint to check close calls: it values every hold exactly, including the 4,000-credit Royal at bet five."
+    "Bet five credits for the full Royal Flush jackpot: the scoreboard at the top centre shows what your bet makes the Royal worth.",
+    "Use the Hint to check close calls: it values every hold exactly, including the 4,000-credit Royal at bet five.",
+    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
   ],
   "faq": [
     {
@@ -53,6 +58,10 @@
     {
       "question": "How does the Hint work?",
       "answer": "It enumerates every possible draw from the 47 remaining cards for each of the 32 ways to hold your hand, and picks the hold with the highest average payout per coin. It is exact for the hand in front of you, not a rule of thumb."
+    },
+    {
+      "question": "How do I use fullscreen?",
+      "answer": "Tap the red button at the top right: it works in the menu and during a hand, and tapping it again (or pressing Esc) leaves fullscreen. On iPhone, where Safari does not offer element fullscreen, the button is hidden."
     }
   ],
   "category": "Card",
