@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Video Poker",
-  "description": "Tap cards to hold, draw and make the best five-card poker hand in Jacks or Better and Bonus Poker, with an exact best-hold hint. Free in your browser with play credits.",
-  "about": "Video Poker is a quick game of skill based on five-card draw poker, on a navy felt table with a gold-trimmed pay table. You are dealt five cards, tap the ones you want to keep, and replace the others once. Your final hand is paid according to the pay table: its columns are bets 1 to 5, and your column is lit in gold. Your credits sit big at the top centre, with the bet and the Royal Flush prize written underneath.\n\nTwo versions are included. Jacks or Better is the classic: a pair of Jacks or higher gives your bet back, and the pay table rises through two pair, three of a kind, straights, flushes and full houses up to the Royal Flush. Bonus Poker pays a little less for flushes and full houses but much more for four of a kind, especially four Aces.\n\nBet from one to five credits per hand with the floating Bet one and Bet max buttons; betting five makes the Royal Flush worth a special 4,000-credit jackpot. Credits are only for fun and have no real value, and you can reset them at any time. Learning which cards to hold is the real game: the Hint button works out the exact average value of all 32 possible holds for your hand and shows you the best one, and auto-hold can pick it for you on every deal. Your hand is saved as you play, so Continue restores it exactly if you leave mid-hand. The red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
-  "howToPlay": "Choose your bet and press Deal. Tap the cards you want to keep; they are marked HELD. Press Draw to replace the other cards. If your final hand is on the pay table, you win the amount shown in the lit column of your bet. Press Hint to see the exact best hold for your hand.",
+  "seoTitle": "Video Poker: Free Jacks or Better Game Online",
+  "description": "Video Poker is free in your browser: play Jacks or Better or Bonus Poker with play credits, hold your cards, draw and use the Hint button.",
+  "about": "Video Poker is a quick game of skill based on five-card draw poker, on a navy felt table with a gold-trimmed pay table. You are dealt five cards, tap the ones you want to keep, and replace the others once. Your final hand is paid according to the pay table: its columns are bets 1 to 5, and your column is lit in gold. Your credits sit big at the top centre, with the bet and the Royal Flush prize written underneath.\n\nTwo versions are included. Jacks or Better is the classic: a pair of Jacks or higher gives your bet back, and the pay table rises through two pair, three of a kind, straights, flushes and full houses up to the Royal Flush. Bonus Poker pays a little less for flushes and full houses but much more for four of a kind, especially four Aces.\n\nBet from one to five credits per hand with the floating Bet one and Bet max buttons; betting five makes the Royal Flush worth a special 4,000-credit jackpot. Credits are only for fun and have no real value, and you can reset them at any time. Learning which cards to hold is the real game: the Hint button works out the exact average value of all 32 possible holds for your hand and shows you the best one, and auto-hold can pick it for you on every deal. Your hand is saved as you play, so Continue restores it exactly if you leave mid-hand.",
+  "howToPlay": "Video Poker is a five-card draw game where you try to finish with a paying poker hand. Choose a bet from one to five credits and press Deal. Tap the cards you want to keep, which are marked HELD, then press Draw to replace the others once. If your final hand is on the pay table, you win the amount shown in the column for your bet.\n\nIn Jacks or Better, a pair of Jacks or higher returns your bet, and stronger hands pay more up to the Royal Flush. Bonus Poker pays less for flushes and full houses but more for four of a kind. Betting five makes the Royal worth 4,000 credits. Press Hint to see the best hold. Credits have no real value.",
   "controls": [
     {
       "input": "Tap a card / 1 – 5",
@@ -39,10 +40,13 @@
     "Four cards to a flush are worth keeping, but a pair of Jacks or better is stronger.",
     "Do not keep a kicker next to a pair: draw three new cards instead.",
     "Bet five credits for the full Royal Flush jackpot: the scoreboard at the top centre shows what your bet makes the Royal worth.",
-    "Use the Hint to check close calls: it values every hold exactly, including the 4,000-credit Royal at bet five.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "Use the Hint to check close calls: it values every hold exactly, including the 4,000-credit Royal at bet five."
   ],
   "faq": [
+    {
+      "question": "How do you play Video Poker?",
+      "answer": "Place a bet, look at your five cards, hold the useful ones and draw replacements for the rest. The pay table then decides what your final hand earns in play credits."
+    },
     {
       "question": "Is Video Poker free to play?",
       "answer": "Yes. Video Poker is free and runs in your browser. Credits are play money with no real value."
